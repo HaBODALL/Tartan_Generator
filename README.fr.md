@@ -21,7 +21,7 @@ Un outil web interactif conçu avec [p5.js](https://p5js.org/) pour créer et g�
 * **Ruban des bandes** sous le motif : chaque bande juste sous les colonnes où le motif la montre, en suivant le zoom et le déplacement, répétitions et miroir compris, avec les pivots marqués. Un clic sur n'importe quelle copie d'une bande permet de changer ses fils, sa couleur (de la palette, ou l'une des 137 nuances avec *Nuances…*) ou sa place, d'ajouter une bande à côté ou de la retirer, sans taper le code. Une bande se déplace aussi en la faisant glisser sur le ruban. Deux voisines de même couleur fusionnent en une seule bande, leurs fils additionnés. *Garder* (🔒) verrouille une bande : *Générer* la laisse alors à sa place, avec sa couleur et ses fils, et change le reste. Au clavier : les flèches choisissent, Maj et flèches déplacent, `+` et `-` changent les fils, `Suppr` retire.
 * Historique des 50 derniers motifs en bande sous le motif, et annulation.
 
-**Reprendre un motif** (menu *Importer* de la barre du haut ; *Générer* en crée un au hasard, et sa flèche part d'une image)
+**Reprendre un motif** (menu *Importer* de la barre du haut ; *Générer* en crée un au hasard)
 * Taper ou coller un code SRT (`R/72 B8 K12 ...`) dans la barre sous le motif, qui affiche aussi le code du motif courant : `Entrée` valide, `Échap` remet le code. Les couleurs déjà présentes gardent leur nuance. Ou charger un exemple.
 * Rouvrir un fichier texte produit par l'export *Détails*, avec ses teintes exactes et ses réglages de rendu.
 * Ouvrir un lien partagé.

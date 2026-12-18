@@ -362,9 +362,7 @@
       body { padding-bottom: 56px; }
       .create-group { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; height: 56px; margin: 0; padding: 8px 10px; background: var(--bg-panel); border-top: 1px solid var(--line); }
       .create-group .btn-generate { flex: 1; padding: 10px; font-size: 15px; }
-      .create-group .create-more, .create-group .btn-undo { padding: 10px 12px; font-size: 15px; }
-      .create-group .menu { position: static; }
-      #menu-new { top: auto; bottom: 62px; }
+      .create-group .btn-undo { padding: 10px 12px; font-size: 15px; }
       .header-menus { margin-left: 0; gap: 5px; }
       .narrow-hide { display: none; }
       .app-header { gap: 5px; }
@@ -401,7 +399,6 @@
 }
 .btn-generate:hover { background: var(--accent-strong); }
 .btn-generate:active { transform: scale(0.98); }
-.create-more { padding: 6px 7px; }
 /* Between phone and wide screens the bar has no room for the title */
 @media (max-width: 1100px) { .header-title { display: none; } .mode-switch { margin-left: 0; } }
 .btn-undo {
@@ -932,12 +929,6 @@
     </div>
     <div class="create-group">
       <button type="button" class="btn-generate" id="btn-generate" data-i18n-title="title_generate" title="Un nouveau motif au hasard (touche G)"><span data-i18n="btn_generate">Générer</span></button>
-      <div class="menu">
-        <button type="button" class="menu-btn create-more" id="btn-menu-new" aria-expanded="false" aria-controls="menu-new" data-i18n-label="menu_new_other" data-i18n-title="menu_new_other" aria-label="Autres façons de créer un motif" title="Autres façons de créer un motif"><span aria-hidden="true">▾</span></button>
-        <div class="menu-list" id="menu-new" hidden>
-          <button type="button" class="menu-item" id="menu-new-image" data-i18n="menu_new_image" data-i18n-title="title_new_image" title="Les couleurs et les formes d'une image deviennent un tartan. L'image reste sur votre appareil.">À partir d'une image (dessin, photo ou autre)</button>
-        </div>
-      </div>
       <button type="button" class="btn-undo" id="btn-undo" disabled title="Aucun historique"><span aria-hidden="true">↩</span><span class="wide-only" data-i18n="btn_undo"> Annuler</span><span class="sr-only" data-i18n="btn_undo">Annuler</span></button>
     </div>
     <nav class="header-menus" data-i18n-label="nav_main" aria-label="Menus principaux">
@@ -947,6 +938,7 @@
           <button type="button" class="menu-item" id="menu-new-srt" data-i18n="menu_new_srt">Un code SRT</button>
           <button type="button" class="menu-item" id="menu-new-example" data-i18n="menu_new_example">Un tartan connu (exemples)</button>
           <button type="button" class="menu-item" id="btn-import-photo" data-i18n="btn_import_photo" data-i18n-title="title_import_photo" title="Retrouver le compte de fils d'un tartan photographié ou scanné. L'image reste sur votre appareil.">Une photo de tartan</button>
+          <button type="button" class="menu-item" id="btn-import-image" data-i18n="menu_new_image" data-i18n-title="title_new_image" title="Les couleurs et les formes d'une image deviennent un tartan. L'image reste sur votre appareil.">Une image, pour ses couleurs et ses formes</button>
           <button type="button" class="menu-item" id="btn-import-file" data-i18n="btn_import_file" data-i18n-title="title_import_file" title="Rouvrir un fichier texte enregistré avec « Détails »">Un fichier texte (.txt)</button>
         </div>
       </div>
