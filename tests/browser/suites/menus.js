@@ -14,7 +14,7 @@ async function run() {
   // Layout
   check('no horizontal overflow', document.documentElement.scrollWidth <= vw, document.documentElement.scrollWidth + ' > ' + vw);
   const narrow = vw <= 600;
-  for (const id of narrow ? ['btn-menu-import', 'btn-menu-export', 'btn-menu-more', 'btn-generate-patchwork'] : ['btn-menu-new', 'btn-menu-import', 'btn-menu-export', 'btn-about', 'lang-btn-en', 'btn-generate-patchwork']) {
+  for (const id of narrow ? ['btn-menu-import', 'btn-menu-export', 'btn-menu-more', 'btn-generate-patchwork'] : ['btn-menu-import', 'btn-menu-export', 'btn-about', 'lang-btn-en', 'btn-generate-patchwork']) {
     const r = $(id).getBoundingClientRect();
     check(id + ' visible in the bar', r.width > 0 && r.left >= 0 && r.right <= vw && r.bottom <= 50, JSON.stringify([r.left, r.right, r.bottom]));
   }
@@ -30,35 +30,36 @@ async function run() {
     check('Générer in the top bar, or in the bottom bar on phones', g.width > 0 && g.left >= 0 && g.right <= vw && (narrow ? g.bottom <= window.innerHeight + 1 && g.top >= window.innerHeight - 60 : g.bottom <= 50), JSON.stringify([g.left, g.right, g.top, g.bottom])); }
   check('Export section gone from the panel', ![...document.querySelectorAll('#sidebar summary')].some(s => s.textContent.trim() === 'Export'));
   check('section renamed', [...document.querySelectorAll('#sidebar summary')].some(s => s.textContent.trim() === 'Fil et rendu'));
-  check('menus closed at load', $('menu-new').hidden && $('menu-export').hidden);
+  check('menus closed at load', $('menu-import').hidden && $('menu-export').hidden);
+  check('no menu next to Générer', !$('btn-menu-new') && !$('menu-new'));
 
   // Mouse
-  const nw = $('btn-menu-new');
+  const nw = $('btn-menu-import');
   nw.click();
-  check('Nouveau opens', !$('menu-new').hidden && nw.getAttribute('aria-expanded') === 'true');
-  const list = $('menu-new').getBoundingClientRect();
+  check('Importer opens', !$('menu-import').hidden && nw.getAttribute('aria-expanded') === 'true');
+  const list = $('menu-import').getBoundingClientRect();
   check('menu inside the screen', list.left >= 0 && list.right <= vw, JSON.stringify([list.left, list.right]));
   $('btn-menu-export').click();
-  check('one menu at a time', $('menu-new').hidden && !$('menu-export').hidden && nw.getAttribute('aria-expanded') === 'false');
+  check('one menu at a time', $('menu-import').hidden && !$('menu-export').hidden && nw.getAttribute('aria-expanded') === 'false');
   document.body.click();
   check('click elsewhere closes', $('menu-export').hidden);
   nw.click(); nw.click();
-  check('second click closes', $('menu-new').hidden);
+  check('second click closes', $('menu-import').hidden);
 
   // Keyboard
   nw.focus(); key(nw, 'ArrowDown');
-  check('ArrowDown opens on the first choice', !$('menu-new').hidden && document.activeElement === $('menu-new-image'));
+  check('ArrowDown opens on the first choice', !$('menu-import').hidden && document.activeElement === $('menu-new-srt'));
   key(document.activeElement, 'ArrowUp');
-  check('ArrowUp wraps to the last', document.activeElement === $('menu-new-image'), document.activeElement.id);
+  check('ArrowUp wraps to the last', document.activeElement === $('btn-import-file'), document.activeElement.id);
   key(document.activeElement, 'Home');
-  check('Home', document.activeElement === $('menu-new-image'));
+  check('Home', document.activeElement === $('menu-new-srt'));
   key(document.activeElement, 'Escape');
-  check('Escape closes and gives the focus back', $('menu-new').hidden && document.activeElement === nw);
+  check('Escape closes and gives the focus back', $('menu-import').hidden && document.activeElement === nw);
 
   // Nouveau choices
   const id = generationID;
   $('btn-generate').click();
-  check('random pattern', generationID !== id && $('menu-new').hidden);
+  check('random pattern', generationID !== id);
   toggleSidebar(); await sleep(400);
   check('panel collapsed', $('sidebar').classList.contains('collapsed'));
   $('btn-menu-import').click(); $('menu-new-srt').click();
@@ -69,8 +70,8 @@ async function run() {
   check('example list has the focus', document.activeElement === $('srt-examples'));
   let picked = 0; const realFile = $('import-file').click, realImage = $('import-photo').click;
   $('import-file').click = () => picked++; $('import-photo').click = () => picked += 10;
-  $('btn-menu-import').click(); $('btn-import-file').click(); $('btn-menu-import').click(); $('btn-import-photo').click();
-  check('file and image choosers', picked === 11, picked);
+  $('btn-menu-import').click(); $('btn-import-file').click(); $('btn-menu-import').click(); $('btn-import-photo').click(); $('btn-menu-import').click(); $('btn-import-image').click();
+  check('file and image choosers', picked === 21, picked);
   $('import-file').click = realFile; $('import-photo').click = realImage;
 
   // Zoom on the canvas
@@ -90,7 +91,7 @@ async function run() {
 
   // English
   setLanguage('en');
-  check('English menus', $('btn-generate').textContent.trim() === 'Generate' && nw.getAttribute('aria-label') === 'Other ways to create a pattern' && $('btn-menu-import').textContent.includes('Import') && $('btn-menu-export').textContent.includes('Save') && $('menu-new-image').textContent === 'From an image (drawing, photo or other)' && $('btn-import-photo').textContent === 'A photo of a tartan');
+  check('English menus', $('btn-generate').textContent.trim() === 'Generate' && $('btn-menu-import').textContent.includes('Import') && $('btn-menu-export').textContent.includes('Save') && $('btn-import-image').textContent === 'An image, for its colors and shapes' && $('btn-import-photo').textContent === 'A photo of a tartan');
   check('English about', $('btn-about').getAttribute('aria-label') === 'About' && $('btn-about').textContent.includes('About'));
   check('English reset', $('btn-reset-view').getAttribute('aria-label') === 'Back to the start of the pattern');
   check('English section', [...document.querySelectorAll('#sidebar summary')].some(s => s.textContent.trim() === 'Yarn & rendering'));

@@ -412,8 +412,6 @@ const TRANSLATIONS = {
         proposal_invent_colors: "% couleurs",
         msg_invent_done: "Tartan inventé à partir de l'image.",
         nav_main: "Menus principaux",
-        menu_new: "Nouveau",
-        menu_new_random: "Motif aléatoire",
         menu_new_srt: "Un code SRT",
         menu_new_example: "Un tartan connu (exemples)",
         menu_export: "Enregistrer",
@@ -444,8 +442,7 @@ const TRANSLATIONS = {
         menu_board_png: "Planche en PNG",
         menu_board_zip: "Planche en ZIP (une image par tuile)",
         menu_more: "Plus",
-        menu_new_more: " motif",
-        menu_new_image: "À partir d'une image (dessin, photo ou autre)",
+        menu_new_image: "Une image, pour ses couleurs et ses formes",
         title_new_image: "Les couleurs et les formes d'une image deviennent un tartan. L'image reste sur votre appareil.",
         menu_import: "Importer",
         menu_export_more: " / partager",
@@ -527,7 +524,6 @@ const TRANSLATIONS = {
         theme_light: "Thème clair",
         theme_dark: "Thème sombre",
         title_generate: "Un nouveau motif au hasard (touche G)",
-        menu_new_other: "Autres façons de créer un motif",
         locks_label: "Garder",
         title_keep_colors: "Le prochain motif garde ces couleurs",
         title_keep_struct: "Le prochain motif garde ces bandes",
@@ -817,8 +813,6 @@ const TRANSLATIONS = {
         proposal_invent_colors: "% colors",
         msg_invent_done: "Tartan invented from the image.",
         nav_main: "Main menus",
-        menu_new: "New",
-        menu_new_random: "Random pattern",
         menu_new_srt: "An SRT code",
         menu_new_example: "A known tartan (examples)",
         menu_export: "Save",
@@ -849,8 +843,7 @@ const TRANSLATIONS = {
         menu_board_png: "Board as PNG",
         menu_board_zip: "Board as ZIP (one image per tile)",
         menu_more: "More",
-        menu_new_more: " pattern",
-        menu_new_image: "From an image (drawing, photo or other)",
+        menu_new_image: "An image, for its colors and shapes",
         title_new_image: "The colors and shapes of an image become a tartan. The image stays on your device.",
         menu_import: "Import",
         menu_export_more: " / share",
@@ -932,7 +925,6 @@ const TRANSLATIONS = {
         theme_light: "Light theme",
         theme_dark: "Dark theme",
         title_generate: "A new random pattern (G key)",
-        menu_new_other: "Other ways to create a pattern",
         locks_label: "Keep",
         title_keep_colors: "The next pattern keeps these colors",
         title_keep_struct: "The next pattern keeps these stripes",
@@ -1339,7 +1331,7 @@ function bindEvents() {
     const btnImportPhoto = document.getElementById('btn-import-photo');
     if (importPhoto && btnImportPhoto) {
         btnImportPhoto.addEventListener('click', () => { pendingImageMode = 'read'; importPhoto.click(); });
-        document.getElementById('menu-new-image')?.addEventListener('click', () => { pendingImageMode = 'invent'; importPhoto.click(); });
+        document.getElementById('btn-import-image')?.addEventListener('click', () => { pendingImageMode = 'invent'; importPhoto.click(); });
         importPhoto.addEventListener('change', () => {
             openEstimateFromFile(importPhoto.files[0], pendingImageMode);
             importPhoto.value = ''; // The same photo can be chosen again
@@ -1410,9 +1402,9 @@ function bindEvents() {
     document.getElementById('menu-theme')?.addEventListener('click', toggleTheme);
     applyTheme(readSavedTheme());
     // A new pattern is made in the Atelier: leave the board first
-    ['menu-new', 'menu-import'].forEach(id => document.getElementById(id)?.addEventListener('click', (e) => {
+    document.getElementById('menu-import')?.addEventListener('click', (e) => {
         if (e.target.closest('.menu-item') && isPatchworkOpen()) closePatchworkBoard();
-    }, true));
+    }, true);
     if (domElements.patchworkScale) domElements.patchworkScale.addEventListener('change', renderPatchworkBoard);
     [domElements.patchworkMode, domElements.patchworkAxisX, domElements.patchworkAxisY].forEach(el => {
         if (el) el.addEventListener('change', updatePatchworkModeUI);
