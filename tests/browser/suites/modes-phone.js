@@ -76,8 +76,8 @@ async function run() {
     check('⋯ switches to English', currentLang === 'en' && $('menu-lang').textContent === 'Français' && studio.textContent.includes('Studio'));
     more.click(); $('menu-lang').click();
     check('and back to French', currentLang === 'fr');
-    $('btn-menu-new').click();
-    check('Nouveau menu inside the screen', inScreen($('menu-new')));
+    $('btn-menu-import').click();
+    check('Importer menu inside the screen', inScreen($('menu-import')));
     document.body.click();
 
     const sb = $('sidebar'), g = $('btn-generate'), tabs = document.querySelector('.panel-tabs');

@@ -21,7 +21,7 @@ An interactive web-based tool built with [p5.js](https://p5js.org/) to design an
 * **Stripe ribbon** under the pattern: each stripe right under the columns where the pattern shows it, following the zoom and the panning, repeats and mirror included, with the pivots marked. Click any copy of a stripe to change its threads, its colour (from the palette, or any of the 137 shades with *Shades…*) or its place, add a stripe next to it or remove it, without typing the code. Drag a stripe along the ribbon to move it. Two neighbours of one colour merge into one stripe, their threads added. *Keep* (🔒) locks a stripe: *Generate* then leaves it at its place, with its colour and threads, and changes the rest. Keyboard: arrows choose, Shift and arrows move, `+` and `-` change the threads, `Delete` removes.
 * History of the last 50 patterns in a strip under the pattern, and undo.
 
-**Bring a pattern in** (*Import* menu in the top bar; *Generate* creates a random one, and its arrow starts from an image)
+**Bring a pattern in** (*Import* menu in the top bar; *Generate* creates a random one)
 * Type or paste an SRT threadcount (`R/72 B8 K12 ...`) in the bar under the pattern, which also shows the code of the current pattern: `Enter` applies, `Esc` puts the code back. Colors already there keep their shade. Or load one of the examples.
 * Reopen a text file written by the *Details* export, with its exact shades and rendering settings.
 * Open a shared link.
