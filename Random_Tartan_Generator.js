@@ -5221,7 +5221,9 @@ function scaleStripes(stripes, factor) {
 // One object on its own layer, then laid on the stage with a soft shadow under it
 function drawObjectLayer(view, data, o, scale, density) {
     const px = cm => Math.max(1, Math.round(cm * scale));
-    const w = px(o.w), h = px(o.h), fringe = px(data.fringe);
+    // The height follows the rounded width, so a small object keeps its proportions;
+    // the width rounds down, so the height never grows past what the stage allows
+    const w = Math.max(1, Math.floor(o.w * scale)), h = Math.max(1, Math.round(w * o.h / o.w)), fringe = px(data.fringe);
     const layer = document.createElement('canvas');
     layer.width = w;
     layer.height = h + fringe * 2;
